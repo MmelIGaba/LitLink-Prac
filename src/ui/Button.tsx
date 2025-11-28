@@ -1,39 +1,19 @@
 // ui/Button.tsx
-import React from 'react';
-import { Pressable, Text, ActivityIndicator, StyleSheet } from 'react-native';
+import { Text } from 'react-native';
+import { Pressable } from 'react-native-gesture-handler';
+import LinearGradient from 'react-native-linear-gradient';
 
-type Props = {
-  title: string;
-  onPress: () => void;
-  variant?: 'primary' | 'secondary' | 'ghost';
-  loading?: boolean;
-  disabled?: boolean;
-};
-export function Button({ title, onPress, variant = 'primary', loading, disabled }: Props) {
-  const v = styles[variant];
+export function GradientButton({ title, onPress }: { title: string; onPress: () => void }) {
   return (
-    <Pressable
-      onPress={onPress}
-      style={({ pressed }) => [
-        styles.base,
-        v,
-        disabled && styles.disabled,
-        pressed && styles.pressed,
-      ]}
-      disabled={disabled || loading}
-      accessibilityRole="button"
-      accessibilityLabel={title}
-    >
-      {loading ? <ActivityIndicator color="#E6E9F2" /> : <Text style={styles.text}>{title}</Text>}
+    <Pressable onPress={onPress} style={{ borderRadius: 24, overflow: 'hidden' }}>
+      <LinearGradient
+        colors={['#FF3D75', '#FFD166']}
+        start={{ x: 0, y: 0 }}
+        end={{ x: 1, y: 0 }}
+        style={{ paddingVertical: 14, paddingHorizontal: 24, borderRadius: 24 }}
+      >
+        <Text style={{ color: '#0A0A0F', fontWeight: '700', fontSize: 16, textAlign: 'center' }}>{title}</Text>
+      </LinearGradient>
     </Pressable>
   );
 }
-const styles = StyleSheet.create({
-  base: { height: 48, borderRadius: 12, alignItems: 'center', justifyContent: 'center' },
-  primary: { backgroundColor: '#6C8CFF' },
-  secondary: { backgroundColor: '#151821', borderWidth: 1, borderColor: '#2A2F3A' },
-  ghost: { backgroundColor: 'transparent' },
-  text: { color: '#E6E9F2', fontWeight: '600', fontSize: 16 },
-  disabled: { opacity: 0.5 },
-  pressed: { transform: [{ scale: 0.99 }] },
-});

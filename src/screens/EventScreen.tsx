@@ -1,65 +1,100 @@
-// screens/EventScreen.tsx
-import React, { useState } from 'react';
-import { View, Text, Image, StyleSheet, ScrollView } from 'react-native';
-import { Button } from '../ui/Button';
-import { Card } from '../ui/Card';
-import { PriceChip } from '../ui/PriceChip';
+// src/screens/EventScreen.tsx
+import React from 'react';
+import { View, Text, ImageBackground, StyleSheet, ScrollView, Pressable } from 'react-native';
+import LinearGradient from 'react-native-linear-gradient';
 
 export function EventScreen({ route, navigation }: any) {
   const { id } = route.params;
-  // fetch event detail by id
-  const [qty, setQty] = useState(1);
 
   return (
-    <ScrollView style={styles.container} contentContainerStyle={{ padding: 16 }}>
-      <Image source={{ uri: 'https://picsum.photos/800/400' }} style={styles.hero} />
-      <View style={styles.row}>
-        <Text style={styles.title}>Event Title</Text>
-        <Text style={styles.badge}>Verified</Text>
+    <ScrollView style={styles.container}>
+      <ImageBackground
+        source={{ uri: 'https://source.unsplash.com/800x600/?festival,night' }}
+        style={styles.hero}
+        imageStyle={{ borderBottomLeftRadius: 24, borderBottomRightRadius: 24 }}
+      >
+        <LinearGradient colors={['rgba(0,0,0,0.7)', 'transparent']} style={styles.heroOverlay} />
+        <View style={styles.heroText}>
+          <Text style={styles.title}>AfroBeats Festival</Text>
+          <Text style={styles.meta}>Melrose Arch • Tonight • 8PM</Text>
+        </View>
+      </ImageBackground>
+
+      <View style={styles.section}>
+        <Text style={styles.sectionTitle}>🎟️ Ticket Tiers</Text>
+        <View style={styles.tier}>
+          <Text style={styles.tierName}>General Admission</Text>
+          <Text style={styles.tierPrice}>R250</Text>
+        </View>
+        <View style={styles.tier}>
+          <Text style={styles.tierName}>VIP Lounge</Text>
+          <Text style={styles.tierPrice}>R600</Text>
+        </View>
+        <Pressable style={styles.cta} onPress={() => navigation.navigate('Checkout')}>
+          <Text style={styles.ctaText}>Buy Tickets</Text>
+        </Pressable>
       </View>
-      <Text style={styles.meta}>Club XYZ • Sandton • Tonight 20:00</Text>
 
-      <Card>
-        <Text style={styles.sectionTitle}>Tickets</Text>
-        <View style={styles.ticketRow}>
-          <Text style={styles.ticketName}>General Admission</Text>
-          <PriceChip price="R150" />
+      <View style={styles.section}>
+        <Text style={styles.sectionTitle}>🍹 Pre-order Menu</Text>
+        <View style={styles.menuItem}>
+          <Text style={styles.menuName}>Bucket of Budweiser</Text>
+          <Text style={styles.menuPrice}>R300</Text>
         </View>
-        <View style={styles.ticketRow}>
-          <Text style={styles.ticketName}>VIP</Text>
-          <PriceChip price="R400" />
+        <View style={styles.menuItem}>
+          <Text style={styles.menuName}>Cocktail Tray</Text>
+          <Text style={styles.menuPrice}>R180</Text>
         </View>
-        <Button title="Select tickets" onPress={() => navigation.navigate('Checkout', { type: 'ticket', eventId: id })} />
-      </Card>
+        <Pressable style={styles.cta} onPress={() => navigation.navigate('Checkout')}>
+          <Text style={styles.ctaText}>Add to Cart</Text>
+        </Pressable>
+      </View>
 
-      <Card>
-        <Text style={styles.sectionTitle}>Pre-order menu</Text>
-        <View style={styles.menuRow}>
-          <Text style={styles.menuItem}>Bucket of drinks</Text>
-          <PriceChip price="R300" />
-        </View>
-        <Button title="Add to cart" onPress={() => navigation.navigate('Cart')} />
-      </Card>
-
-      <Card>
-        <Text style={styles.sectionTitle}>Safety</Text>
-        <Text style={styles.safetyCopy}>Host verified • Security on-site • Emergency contact visible after purchase • Opt-in proximity chat</Text>
-        <Button title="Join event chat" onPress={() => navigation.navigate('Chat', { eventId: id })} />
-      </Card>
+      <View style={styles.section}>
+        <Text style={styles.sectionTitle}>🛡️ Safety Info</Text>
+        <Text style={styles.safetyText}>✔ Host Verified</Text>
+        <Text style={styles.safetyText}>✔ Security On-site</Text>
+        <Text style={styles.safetyText}>✔ Emergency Contact Visible After Purchase</Text>
+        <Text style={styles.safetyText}>✔ Opt-in Proximity Chat</Text>
+        <Pressable style={styles.ctaOutline} onPress={() => navigation.navigate('Chat')}>
+          <Text style={styles.ctaOutlineText}>Join Event Chat</Text>
+        </Pressable>
+      </View>
     </ScrollView>
   );
 }
+
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#0F1115' },
-  hero: { height: 220, borderRadius: 16, marginBottom: 12 },
-  row: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
-  title: { color: '#E6E9F2', fontSize: 22, fontWeight: '700' },
-  badge: { color: '#36C28D', fontWeight: '600' },
-  meta: { color: '#9AA1B4', marginVertical: 8 },
-  sectionTitle: { color: '#E6E9F2', fontSize: 18, fontWeight: '700', marginBottom: 8 },
-  ticketRow: { flexDirection: 'row', justifyContent: 'space-between', marginBottom: 12 },
-  ticketName: { color: '#E6E9F2', fontWeight: '600' },
-  menuRow: { flexDirection: 'row', justifyContent: 'space-between', marginVertical: 8 },
-  menuItem: { color: '#E6E9F2' },
-  safetyCopy: { color: '#9AA1B4', marginVertical: 8 },
+  container: { flex: 1, backgroundColor: '#0A0A0F' },
+  hero: { height: 280, justifyContent: 'flex-end' },
+  heroOverlay: { ...StyleSheet.absoluteFillObject, borderBottomLeftRadius: 24, borderBottomRightRadius: 24 },
+  heroText: { padding: 16 },
+  title: { color: '#F2F2F2', fontSize: 26, fontWeight: '800' },
+  meta: { color: '#FFD166', fontWeight: '600', marginTop: 4 },
+  section: { padding: 16 },
+  sectionTitle: { color: '#F2F2F2', fontSize: 18, fontWeight: '700', marginBottom: 12 },
+  tier: { flexDirection: 'row', justifyContent: 'space-between', marginBottom: 8 },
+  tierName: { color: '#F2F2F2', fontWeight: '600' },
+  tierPrice: { color: '#FF3D75', fontWeight: '700' },
+  menuItem: { flexDirection: 'row', justifyContent: 'space-between', marginBottom: 8 },
+  menuName: { color: '#F2F2F2' },
+  menuPrice: { color: '#FF3D75', fontWeight: '700' },
+  safetyText: { color: '#A0A0B2', marginBottom: 4 },
+  cta: {
+    backgroundColor: '#FF3D75',
+    paddingVertical: 14,
+    borderRadius: 20,
+    marginTop: 12,
+    alignItems: 'center',
+  },
+  ctaText: { color: '#0A0A0F', fontWeight: '700', fontSize: 16 },
+  ctaOutline: {
+    borderColor: '#6C8CFF',
+    borderWidth: 1,
+    paddingVertical: 12,
+    borderRadius: 20,
+    marginTop: 12,
+    alignItems: 'center',
+  },
+  ctaOutlineText: { color: '#6C8CFF', fontWeight: '600' },
 });

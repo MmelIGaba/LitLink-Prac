@@ -1,19 +1,18 @@
-// ui/Card.tsx
-import React, { ReactNode } from 'react';
-import { View, StyleSheet } from 'react-native';
-export function Card({ children }: { children: ReactNode }) {
-  return <View style={styles.card}>{children}</View>;
+export function GlassCard({ children }: { children: ReactNode }) {
+  return (
+    <View style={{
+      backgroundColor: 'rgba(18,18,26,0.8)',
+      borderRadius: 20,
+      padding: 16,
+      borderWidth: 1,
+      borderColor: '#2A2A3A',
+      shadowColor: '#FF3D75',
+      shadowOpacity: 0.3,
+      shadowRadius: 12,
+    }}>
+      {children}
+    </View>
+  );
 }
-const styles = StyleSheet.create({
-  card: {
-    backgroundColor: '#151821',
-    borderRadius: 16,
-    padding: 16,
-    borderWidth: 1,
-    borderColor: '#232735',
-    shadowColor: '#000',
-    shadowOpacity: 0.2,
-    shadowRadius: 8,
-    elevation: 6,
-  },
-});
+import React, { ReactNode } from 'react';
+import { View } from 'react-native';
